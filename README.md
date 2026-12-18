@@ -24,17 +24,21 @@ Windows 10/11 x64、Microsoft Store 版 Codex 桌面应用、已加入 PATH 的 
 
 本版没有自动更新。后续版本从 Releases 获取。卸载时请先退出 Codex，移除桌面快捷方式和 %LOCALAPPDATA% 下的 CodexToken 目录。
 
-## 0.1.1 更新
+## 0.1.2 更新
 
 底部单圈显示实际周期百分比，优先 5 小时，缺失时以紫色显示周剩余。支持 Pro 单周期记录。详情面板最大 404 × 580，隐藏滚动条，保留滚轮滚动。新增上下文趋势、活动柱状图、会话耗时、Token 构成与工具排行。
 
-[下载 0.1.1 安装包](https://github.com/poloLau18/CodexToken-Releases/releases/download/v0.1.1/CodexToken-Setup-0.1.1-x64.exe)
+[下载 0.1.2 安装包](https://github.com/poloLau18/CodexToken-Releases/releases/download/v0.1.2/CodexToken-Setup-0.1.2-x64.exe)
 
 下载后在下载目录的 PowerShell 运行以下命令，确认哈希与下方一致后双击安装包。
 
 ```powershell
 node --version
-Get-FileHash .\CodexToken-Setup-0.1.1-x64.exe -Algorithm SHA256
+Get-FileHash .\CodexToken-Setup-0.1.2-x64.exe -Algorithm SHA256
 ```
 
-SHA-256  3C291570EF487F62FF68B5A578AD6092521E86139789DF7515F95FD25725B28D
+SHA-256  2553EC4EA3750D29DABB8BF6988CF972C3A5620F18D083857D21DE553271B85E
+
+新增「全部」会话总览，读取本机 session_index.jsonl 的标题和日志中的项目文件夹名，只在本机展示。会话支持搜索、排序与下钻。热力图、会话卡片、回答下方指标支持悬停查看明细。模型页面支持 7/30 天、含缓存或不含缓存、按模型或档位展示。
+
+API 参考费用使用 [OpenAI API 标准文本价格](https://developers.openai.com/api/docs/pricing)（2026-12-18），仅对 GPT-6.3 Astra 和 GPT-6.2 Sol 的已匹配请求按 272K 分界逐次计价，不含加速档、工具费或缓存写入附加费用。人民币仅为参考，汇率默认 7.10，可在面板调整。未匹配记录标为未定价。
