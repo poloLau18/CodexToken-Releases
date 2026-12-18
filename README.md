@@ -13,7 +13,7 @@ Windows 10/11 x64、Microsoft Store 版 Codex 桌面应用、已加入 PATH 的 
 1. 下载 Release 中的 Setup EXE。安装包未做商业代码签名，可用 Get-FileHash 核对 SHA-256。请勿关闭安全软件。
 2. 确认安装到当前用户目录，已有同名桌面快捷方式会更新。
 3. 保存任务并从托盘退出 Codex，从桌面 CodexToken 快捷方式启动。若 Codex 尚在运行，启动器会等待退出，最长 30 分钟。
-4. 在输入框旁悬停单圈查看详情，点击固定。圈显示每周剩余比例，缺失时回退到 5 小时。过期额度等待新快照，灰色圈也可能表示没有有效数据。
+4. 在输入框旁悬停单圈查看详情，点击固定。圈内数字优先显示 5 小时剩余（绿圈），只有每周额度时显示周剩余（紫圈）。Plus 和 Pro 均按实际周期识别。过期额度等待新快照，灰色圈也可能表示没有有效数据。
 5. 完成回答后可查看本轮新增输入、输出、缓存和命中率，点击可查各次请求。需要客户端提供能匹配的会话 ID、轮次 ID 和完成记录。
 
 ## 数据与权限
@@ -23,3 +23,18 @@ Windows 10/11 x64、Microsoft Store 版 Codex 桌面应用、已加入 PATH 的 
 读取本机 Codex 的 sessions 和 archived_sessions 中的 JSONL 文件。日志可能包含对话内容，统计只使用本地运行元数据，不上传日志或账号信息。当前不解析压缩文件。累计值按本机可用记录汇总，可能包括其他账号的历史。估算速度包含等待、推理和工具执行，不能代表纯文本生成速度。配额来自最近的本地快照，可能落后于跨设备使用情况。统计不能用于结算。
 
 本版没有自动更新。后续版本从 Releases 获取。卸载时请先退出 Codex，移除桌面快捷方式和 %LOCALAPPDATA% 下的 CodexToken 目录。
+
+## 0.1.1 更新
+
+底部单圈显示实际周期百分比，优先 5 小时，缺失时以紫色显示周剩余。支持 Pro 单周期记录。详情面板最大 404 × 580，隐藏滚动条，保留滚轮滚动。新增上下文趋势、活动柱状图、会话耗时、Token 构成与工具排行。
+
+[下载 0.1.1 安装包](https://github.com/poloLau18/CodexToken-Releases/releases/download/v0.1.1/CodexToken-Setup-0.1.1-x64.exe)
+
+下载后在下载目录的 PowerShell 运行以下命令，确认哈希与下方一致后双击安装包。
+
+```powershell
+node --version
+Get-FileHash .\CodexToken-Setup-0.1.1-x64.exe -Algorithm SHA256
+```
+
+SHA-256  3C291570EF487F62FF68B5A578AD6092521E86139789DF7515F95FD25725B28D
